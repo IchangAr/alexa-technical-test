@@ -71,6 +71,11 @@ class UserManagementController extends Controller
         if (! empty($validated['password'])) {
             $data['password'] = Hash::make($validated['password']);
         }
+        if ($request->user()->id === $user->id && ! $data['can_manage_users']) {
+            return back()
+                ->withInput()
+                ->with('error', 'Anda tidak dapat mencabut akses User Management dari akun sendiri.');
+        }
 
         $user->update($data);
 

@@ -9,6 +9,10 @@
         <p class="text-sm text-slate-500 mt-1">Ubah profil, cabang kantor RLS, atau hak akses halaman.</p>
     </div>
 
+    @if (session('error'))
+        <x-alert type="error" class="mb-4">{{ session('error') }}</x-alert>
+    @endif
+
     <x-card>
         <form method="POST" action="{{ route('users.update', $user) }}">
             @csrf
