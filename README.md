@@ -3,7 +3,7 @@
 Aplikasi web manajemen operasional dan kontrol akses berbasis **Laravel 13** dan **PostgreSQL 17** untuk pengerjaan *Technical Test* posisi **Junior Developer**.
 
 - **Kandidat:** Baso Ummul Ikhsan
-- **Posisi:** Junior Full Stack Developer
+- **Posisi:** Junior Fullstack Developer
 
 ---
 
@@ -38,16 +38,37 @@ Aplikasi web manajemen operasional dan kontrol akses berbasis **Laravel 13** dan
 
 ### 1. Clone Repository & Install Dependency
 ```bash
-git clone https://github.com/IchangAr/alexa-technical-test.git
+git clone [https://github.com/IchangAr/alexa-technical-test.git](https://github.com/IchangAr/alexa-technical-test.git)
 cd alexa-technical-test
 composer install
 cp .env.example .env
 php artisan key:generate
 ```
 
-### 2. Konfigurasi Database PostgreSQL
-Buat database dan user aplikasi di PostgreSQL:
-```grep -vE '^(# )?(DB_|HASH_DRIVER)' .env > .env.tmp && mv .env.tmp .env
+### 2. Konfigurasi Database PostgreSQL & File `.env`
+Buat database dan user aplikasi di PostgreSQL (sesuaikan `-U postgres` jika menggunakan nama superuser PostgreSQL yang berbeda):
+```bash
+psql -U postgres -c "CREATE DATABASE alexa_medika_test;"
+psql -U postgres -c "CREATE USER alexa_app WITH PASSWORD 'password123';"
+psql -U postgres -c "GRANT ALL PRIVILEGES ON DATABASE alexa_medika_test TO alexa_app;"
+psql -U postgres -d alexa_medika_test -c "GRANT ALL ON SCHEMA public TO alexa_app;"
+```
+
+Buka file `.env` di editor teks (VS Code / Notepad), lalu sesuaikan pengaturan koneksi database dan *hash driver* menjadi:
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=alexa_medika_test
+DB_USERNAME=alexa_app
+DB_PASSWORD=password123
+
+HASH_DRIVER=argon2id
+```
+
+*(Opsional — jalan pintas khusus terminal macOS / Linux / Git Bash untuk memperbarui `.env` secara otomatis):*
+```bash
+grep -vE '^(# )?(DB_|HASH_DRIVER)' .env > .env.tmp && mv .env.tmp .env
 
 cat << 'EOF' >> .env
 DB_CONNECTION=pgsql
@@ -60,25 +81,13 @@ HASH_DRIVER=argon2id
 EOF
 ```
 
-Sesuaikan konfigurasi database dan driver hashing pada file `.env`:
-```env
-DB_CONNECTION=pgsql
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DATABASE=alexa_medika_test
-DB_USERNAME=alexa_app
-DB_PASSWORD=password123
-
-HASH_DRIVER=argon2id
-```
-
 ### 3. Import Database (`.sql` Dump)
 Restore struktur tabel, policy PostgreSQL RLS, 4 user, dan *dummy data* dari file dump yang tersedia di repository:
 ```bash
 psql -U alexa_app -h 127.0.0.1 -d alexa_medika_test -f alexa_medika_test.sql
 ```
 
-### 4. Jalankan Server Lokal
+### 4. Bersihkan Cache & Jalankan Server Lokal
 ```bash
 php artisan config:clear
 php artisan serve
