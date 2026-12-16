@@ -19,10 +19,19 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-            return redirect()->intended('/dashboard');
-        }
+     if (Auth::attempt($credentials)) {
+        $request->session()->regenerate();
+        $user = Auth::user();
+
+        $defaultRoute = match (true) {
+            $user->can_view_charts || $user->can_view_table => route('dashboard'),
+            $user->can_view_components => route('components'),
+        $user->can_manage_users => route('users.index'),
+        default => route('dashboard'),
+    };
+
+    return redirect()->intended($defaultRoute);
+}
 
         return back()->withErrors([
             'email' => 'Email atau password tidak sesuai.',

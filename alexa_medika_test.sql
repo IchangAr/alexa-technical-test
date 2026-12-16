@@ -1,9 +1,5 @@
 --
 -- PostgreSQL database dump
---
-
-\restrict bQXnT7BMx2Jp0XOMX9bZjq5PUGJKLkxc5y9td6J72T4WNeUbLwhZTW9Af555M1T
-
 -- Dumped from database version 17.11 (Homebrew)
 -- Dumped by pg_dump version 17.11 (Homebrew)
 
@@ -384,8 +380,7 @@ COPY public.password_reset_tokens (email, token, created_at) FROM stdin;
 --
 
 COPY public.sessions (id, user_id, ip_address, user_agent, payload, last_activity) FROM stdin;
-pGT5TvjvLYpLDzANY9VrW283TABcx0rWO6F3yLZS	1	127.0.0.1	Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36	eyJfdG9rZW4iOiJzMTVYR3gxeElJSFVuYmNBTWczejZ6QXRBWlN5bkNhRlZTMVBsRUxzIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2Rhc2hib2FyZCIsInJvdXRlIjoiZGFzaGJvYXJkIn0sImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjoxLCJwYXNzd29yZF9oYXNoX3dlYiI6IjczZDI1NDliMTRhNTEwNmE3YzA2MzBmYTNlZDEwMzM4ODM1ZjlmMGRiYTUxMDEyNTUyMGMwZTIwNGZhZGU1YjAifQ==	1797413689
-mcmINhEcIkDdUabtjCLwhquxFCeWCSkNFMcNi8Lo	1	127.0.0.1	Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15	eyJfdG9rZW4iOiI3N0hrZFdtTlJTUVBuYkZhZkVSZEJvdHZFWVVIWXdMaXU3YWw2YzJTIiwidXJsIjpbXSwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC91c2VycyIsInJvdXRlIjoidXNlcnMuaW5kZXgifSwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6MSwicGFzc3dvcmRfaGFzaF93ZWIiOiI3M2QyNTQ5YjE0YTUxMDZhN2MwNjMwZmEzZWQxMDMzODgzNWY5ZjBkYmE1MTAxMjU1MjBjMGUyMDRmYWRlNWIwIn0=	1797411941
+
 \.
 
 
@@ -597,6 +592,4 @@ CREATE POLICY office_isolation_select ON public.dashboard_records FOR SELECT USI
 --
 -- PostgreSQL database dump complete
 --
-
-\unrestrict bQXnT7BMx2Jp0XOMX9bZjq5PUGJKLkxc5y9td6J72T4WNeUbLwhZTW9Af555M1T
 
