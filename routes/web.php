@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\UserManagementController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect('/dashboard'));
@@ -20,7 +21,7 @@ Route::middleware('auth')->group(function () {
         ->middleware('access:can_view_components')
         ->name('components');
 
-    Route::get('/users', fn () => 'Halaman User Management')
-        ->middleware('access:can_manage_users')
-        ->name('users.index');
+    Route::resource('users', UserManagementController::class)
+        ->except(['show'])
+        ->middleware('access:can_manage_users');
 });
