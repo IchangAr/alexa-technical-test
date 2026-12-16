@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Models\DashboardRecord;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect('/dashboard'));
@@ -14,15 +14,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::get('/dashboard', function () {
-        $records = DashboardRecord::all();
-        return response()->json([
-            'user' => auth()->user()->name,
-            'office_access' => auth()->user()->office_access,
-            'total_records_dari_rls' => $records->count(),
-            'offices_yang_terambil' => $records->pluck('office')->unique()->values(),
-        ]);
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::view('/components', 'components.components-library')
         ->middleware('access:can_view_components')
