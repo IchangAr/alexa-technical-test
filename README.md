@@ -3,7 +3,7 @@
 Aplikasi web manajemen operasional dan kontrol akses berbasis **Laravel 13** dan **PostgreSQL 17** untuk pengerjaan *Technical Test* posisi **Junior Developer**.
 
 - **Kandidat:** Baso Ummul Ikhsan
-- **Posisi:** Junior Developer
+- **Posisi:** Junior Full Stack Developer
 
 ---
 
@@ -66,11 +66,10 @@ DB_PASSWORD=password123
 HASH_DRIVER=argon2id
 ```
 
-### 3. Import Database (`.sql` Dump atau Migration + Seeder)
-
-**Restore dari file dump SQL yang tersedia di repository:**
+### 3. Import Database (`.sql` Dump)
+Restore struktur tabel, policy PostgreSQL RLS, 4 user, dan *dummy data* dari file dump yang tersedia di repository:
 ```bash
-psql -d alexa_medika_test -f alexa_medika_test.sql
+psql -U alexa_app -h 127.0.0.1 -d alexa_medika_test -f alexa_medika_test.sql
 ```
 
 ### 4. Jalankan Server Lokal
