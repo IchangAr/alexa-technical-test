@@ -54,7 +54,6 @@ psql postgres -c "GRANT ALL PRIVILEGES ON DATABASE alexa_medika_test TO alexa_ap
 psql alexa_medika_test -c "GRANT ALL ON SCHEMA public TO alexa_app;"
 ```
 *(Catatan untuk pengguna **Windows**: tambahkan `-U postgres` setelah perintah `psql`, contohnya `psql -U postgres -c "CREATE DATABASE alexa_medika_test;"`.)*
-```
 
 Buka file `.env` di editor teks (VS Code / Notepad), lalu sesuaikan pengaturan koneksi database dan *hash driver* menjadi:
 ```env
