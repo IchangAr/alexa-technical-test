@@ -47,11 +47,17 @@ php artisan key:generate
 
 ### 2. Konfigurasi Database PostgreSQL
 Buat database dan user aplikasi di PostgreSQL:
-```bash
-psql postgres -c "CREATE DATABASE alexa_medika_test;"
-psql postgres -c "CREATE USER alexa_app WITH PASSWORD 'password123';"
-psql postgres -c "GRANT ALL PRIVILEGES ON DATABASE alexa_medika_test TO alexa_app;"
-psql alexa_medika_test -c "GRANT ALL ON SCHEMA public TO alexa_app;"
+```grep -vE '^(# )?(DB_|HASH_DRIVER)' .env > .env.tmp && mv .env.tmp .env
+
+cat << 'EOF' >> .env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=alexa_medika_test
+DB_USERNAME=alexa_app
+DB_PASSWORD=password123
+HASH_DRIVER=argon2id
+EOF
 ```
 
 Sesuaikan konfigurasi database dan driver hashing pada file `.env`:
@@ -74,6 +80,7 @@ psql -U alexa_app -h 127.0.0.1 -d alexa_medika_test -f alexa_medika_test.sql
 
 ### 4. Jalankan Server Lokal
 ```bash
+php artisan config:clear
 php artisan serve
 ```
 Buka browser dan akses `http://127.0.0.1:8000`.
