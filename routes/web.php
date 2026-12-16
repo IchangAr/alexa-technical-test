@@ -14,7 +14,6 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Route sementara untuk cek hasil login & RLS
     Route::get('/dashboard', function () {
         $records = DashboardRecord::all();
         return response()->json([
@@ -25,11 +24,11 @@ Route::middleware('auth')->group(function () {
         ]);
     })->name('dashboard');
 
-    Route::get('/components', fn () => 'Halaman Component Library')
+    Route::view('/components', 'components.components-library')
         ->middleware('access:can_view_components')
         ->name('components');
 
     Route::get('/users', fn () => 'Halaman User Management')
         ->middleware('access:can_manage_users')
-        ->name('users');
+        ->name('users.index');
 });
