@@ -46,12 +46,14 @@ php artisan key:generate
 ```
 
 ### 2. Konfigurasi Database PostgreSQL & File `.env`
-Buat database dan user aplikasi di PostgreSQL (sesuaikan `-U postgres` jika menggunakan nama superuser PostgreSQL yang berbeda):
+Buat database dan user aplikasi di PostgreSQL:
 ```bash
-psql -U postgres -c "CREATE DATABASE alexa_medika_test;"
-psql -U postgres -c "CREATE USER alexa_app WITH PASSWORD 'password123';"
-psql -U postgres -c "GRANT ALL PRIVILEGES ON DATABASE alexa_medika_test TO alexa_app;"
-psql -U postgres -d alexa_medika_test -c "GRANT ALL ON SCHEMA public TO alexa_app;"
+psql postgres -c "CREATE DATABASE alexa_medika_test;"
+psql postgres -c "CREATE USER alexa_app WITH PASSWORD 'password123';"
+psql postgres -c "GRANT ALL PRIVILEGES ON DATABASE alexa_medika_test TO alexa_app;"
+psql alexa_medika_test -c "GRANT ALL ON SCHEMA public TO alexa_app;"
+```
+*(Catatan untuk pengguna **Windows**: tambahkan `-U postgres` setelah perintah `psql`, contohnya `psql -U postgres -c "CREATE DATABASE alexa_medika_test;"`.)*
 ```
 
 Buka file `.env` di editor teks (VS Code / Notepad), lalu sesuaikan pengaturan koneksi database dan *hash driver* menjadi:
