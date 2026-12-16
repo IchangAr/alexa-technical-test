@@ -38,7 +38,7 @@ Aplikasi web manajemen operasional dan kontrol akses berbasis **Laravel 13** dan
 
 ### 1. Clone Repository & Install Dependency
 ```bash
-git clone [https://github.com/IchangAr/alexa-technical-test.git](https://github.com/IchangAr/alexa-technical-test.git)
+git clone https://github.com/IchangAr/alexa-technical-test.git
 cd alexa-technical-test
 composer install
 cp .env.example .env
