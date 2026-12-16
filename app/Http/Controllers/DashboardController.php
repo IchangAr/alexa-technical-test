@@ -21,14 +21,37 @@ class DashboardController extends Controller
         // Enforce di server: data chart hanya diproses jika user punya akses charts
         $chartData = null;
         if ($user->can_view_charts) {
-            $byDepartment = $records->groupBy('department')->map(fn ($items) => $items->sum('amount'));
+            $officeColors = [
+                'Jakarta' => '#0d9488',  // Teal
+                'Surabaya' => '#0284c7', // Biru
+            ];
+
+            $departments = $records->pluck('department')->unique()->values();
+            $deptDatasets = [];
+
+            foreach (['Jakarta', 'Surabaya'] as $office) {
+                $officeRecords = $records->where('office', $office);
+                if ($officeRecords->isNotEmpty()) {
+                    $deptDatasets[] = [
+                        'label' => $office,
+                        'data' => $departments->map(
+                            fn ($dept) => $officeRecords->where('department', $dept)->sum('amount')
+                        )->values(),
+                        'backgroundColor' => $officeColors[$office],
+                        'borderRadius' => 6,
+                    ];
+                }
+            }
+
             $byOffice = $records->groupBy('office')->map(fn ($items) => $items->count());
+            $officeLabels = $byOffice->keys()->values();
 
             $chartData = [
-                'deptLabels' => $byDepartment->keys()->values(),
-                'deptTotals' => $byDepartment->values(),
-                'officeLabels' => $byOffice->keys()->values(),
+                'deptLabels' => $departments,
+                'deptDatasets' => $deptDatasets,
+                'officeLabels' => $officeLabels,
                 'officeCounts' => $byOffice->values(),
+                'officeColors' => $officeLabels->map(fn ($office) => $officeColors[$office] ?? '#64748b')->values(),
                 'totalRevenue' => $records->sum('amount'),
                 'totalTransactions' => $records->count(),
             ];

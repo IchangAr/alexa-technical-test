@@ -96,17 +96,22 @@
             type: 'bar',
             data: {
                 labels: @json($chartData['deptLabels']),
-                datasets: [{
-                    label: 'Pendapatan (Rp)',
-                    data: @json($chartData['deptTotals']),
-                    backgroundColor: '#0d9488',
-                    borderRadius: 6
-                }]
+                datasets: @json($chartData['deptDatasets'])
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: { legend: { display: false } }
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
             }
         });
 
@@ -116,7 +121,7 @@
                 labels: @json($chartData['officeLabels']),
                 datasets: [{
                     data: @json($chartData['officeCounts']),
-                    backgroundColor: ['#0d9488', '#0284c7']
+                    backgroundColor: @json($chartData['officeColors'])
                 }]
             },
             options: {
