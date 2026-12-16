@@ -1,6 +1,6 @@
 # Alexa Medika — IT Technical Test
 
-Aplikasi web manajemen operasional dan kontrol akses berbasis **Laravel 13** dan **PostgreSQL 17** untuk pengerjaan *Technical Test* posisi **Junior Developer**.
+Aplikasi web manajemen operasional dan kontrol akses berbasis **Laravel 13** dan **PostgreSQL 17** untuk pengerjaan *Technical Test* posisi **Junior Fullstack Developer**.
 
 - **Kandidat:** Baso Ummul Ikhsan
 - **Posisi:** Junior Fullstack Developer
@@ -9,7 +9,7 @@ Aplikasi web manajemen operasional dan kontrol akses berbasis **Laravel 13** dan
 
 ## Tech Stack
 
-- **Backend:** PHP 8.2+, Laravel 13
+- **Backend:** PHP 8.3+, Laravel 13
 - **Database:** PostgreSQL 17 (Row-Level Security & `FORCE ROW LEVEL SECURITY`)
 - **Frontend:** Laravel Blade Components, Tailwind CSS, Chart.js
 - **Security:** Argon2id Password Hashing, Server-Side Middleware Authorization
@@ -36,6 +36,10 @@ Aplikasi web manajemen operasional dan kontrol akses berbasis **Laravel 13** dan
 
 ## Cara Instalasi & Menjalankan Aplikasi
 
+### Prasyarat
+- **PHP 8.3+** & **Composer**
+- **PostgreSQL 17** (disarankan agar sesuai dengan format file dump `alexa_medika_test.sql`)
+
 ### 1. Clone Repository & Install Dependency
 ```bash
 git clone https://github.com/IchangAr/alexa-technical-test.git
@@ -46,7 +50,7 @@ php artisan key:generate
 ```
 
 ### 2. Konfigurasi Database PostgreSQL & File `.env`
-Buat database dan user aplikasi di PostgreSQL:
+Buat database dan user aplikasi non-superuser di PostgreSQL (agar *Row-Level Security* ditegakkan penuh):
 ```bash
 psql postgres -c "CREATE DATABASE alexa_medika_test;"
 psql postgres -c "CREATE USER alexa_app WITH PASSWORD 'password123';"
