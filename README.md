@@ -1,9 +1,9 @@
 # Alexa Medika — IT Technical Test
 
-Aplikasi web manajemen operasional dan kontrol akses berbasis **Laravel 13** dan **PostgreSQL 17** untuk pengerjaan *Technical Test* posisi **Junior Fullstack Developer**.
+Aplikasi web manajemen operasional dan kontrol akses berbasis **Laravel 13** dan **PostgreSQL 17** untuk pengerjaan *Technical Test* posisi **Junior Developer**.
 
 - **Kandidat:** Baso Ummul Ikhsan
-- **Posisi:** Junior Fullstack Developer
+- **Posisi:** Junior Developer
 
 ---
 
